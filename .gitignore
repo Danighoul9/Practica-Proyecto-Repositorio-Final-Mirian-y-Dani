@@ -1,0 +1,15 @@
+# Archivos de entorno: nunca subir secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias instaladas localmente
+node_modules/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de registro
+*.log
+npm-debug.log*
