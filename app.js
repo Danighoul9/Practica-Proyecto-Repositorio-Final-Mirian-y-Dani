@@ -16,6 +16,10 @@ const currentDate = document.querySelector("#current-date");
 let tasks = loadTasks();
 let activeFilter = "all";
 
+/**
+ * Loads and validates tasks saved in the browser's local storage.
+ * @returns {Array<{id: string, text: string, completed: boolean}>}
+ */
 function loadTasks() {
   try {
     const savedTasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -34,6 +38,9 @@ function loadTasks() {
   }
 }
 
+/**
+ * Saves the current task list in the browser's local storage.
+ */
 function saveTasks() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
@@ -44,6 +51,9 @@ function saveTasks() {
   }
 }
 
+/**
+ * Displays today's date in the page header.
+ */
 function updateDate() {
   const formattedDate = new Intl.DateTimeFormat("es-ES", {
     weekday: "long",
@@ -56,6 +66,10 @@ function updateDate() {
   currentDate.dateTime = new Date().toISOString().slice(0, 10);
 }
 
+/**
+ * Returns tasks matching the currently selected filter.
+ * @returns {Array<{id: string, text: string, completed: boolean}>}
+ */
 function getVisibleTasks() {
   if (activeFilter === "active") {
     return tasks.filter((task) => !task.completed);
@@ -68,6 +82,11 @@ function getVisibleTasks() {
   return tasks;
 }
 
+/**
+ * Creates the list item used to display a task.
+ * @param {{id: string, text: string, completed: boolean}} task
+ * @returns {HTMLLIElement}
+ */
 function createTaskElement(task) {
   const item = document.createElement("li");
   item.className = `task-item${task.completed ? " is-completed" : ""}`;
@@ -76,7 +95,10 @@ function createTaskElement(task) {
   checkbox.className = "task-check";
   checkbox.type = "checkbox";
   checkbox.checked = task.completed;
-  checkbox.setAttribute("aria-label", `Marcar "${task.text}" como completada`);
+  checkbox.setAttribute(
+    "aria-label",
+    `Marcar "${task.text}" como ${task.completed ? "pendiente" : "completada"}`,
+  );
   checkbox.addEventListener("change", () => {
     tasks = tasks.map((savedTask) =>
       savedTask.id === task.id
@@ -106,6 +128,9 @@ function createTaskElement(task) {
   return item;
 }
 
+/**
+ * Updates the pending-task count, progress bar, and progress message.
+ */
 function updateProgress() {
   const completedCount = tasks.filter((task) => task.completed).length;
   const totalCount = tasks.length;
@@ -130,6 +155,9 @@ function updateProgress() {
   }
 }
 
+/**
+ * Renders the currently visible tasks and refreshes progress information.
+ */
 function renderTasks() {
   const visibleTasks = getVisibleTasks();
   taskList.replaceChildren(...visibleTasks.map(createTaskElement));
