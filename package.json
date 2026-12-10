@@ -1,0 +1,27 @@
+{
+  "name": "practica-proyecto-repositorio-final-mirian-y-dani",
+  "version": "1.0.0",
+  "description": "Brújula es una página web sencilla para organizar tareas. Permite añadir tareas, marcarlas como completadas, filtrarlas y eliminarlas.",
+  "main": "app.js",
+  "scripts": {
+    "test": "vitest run",
+    "docs": "jsdoc app.js -d docs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Danighoul9/Practica-Proyecto-Repositorio-Final-Mirian-y-Dani.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Danighoul9/Practica-Proyecto-Repositorio-Final-Mirian-y-Dani/issues"
+  },
+  "homepage": "https://github.com/Danighoul9/Practica-Proyecto-Repositorio-Final-Mirian-y-Dani#readme",
+  "devDependencies": {
+    "jsdoc": "^4.0.5",
+    "jsdom": "^31.1.0",
+    "vitest": "^5.1.2"
+  },
+  "type": "module"
+}

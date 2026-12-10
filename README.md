@@ -40,3 +40,27 @@ Por ahora, se puede comprobar manualmente que la página permite añadir, comple
 ## Documentación
 
 La documentación HTML del código se incorporará en una siguiente mejora.
+
+## Desarrollo, pruebas y documentación
+
+Necesitas Node.js y npm para ejecutar las pruebas y generar la documentación.
+
+Instala las dependencias:
+
+```bash
+npm install
+```
+
+Ejecuta las pruebas automáticas:
+
+```bash
+npm test
+```
+
+Genera la documentación HTML:
+
+```bash
+npm run docs
+```
+
+El archivo de entrada de la documentación generada es `docs/index.html`.
